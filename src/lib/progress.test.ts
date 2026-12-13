@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+import { VOCAB, vocabByTopic } from '../data/vocab';
+import {
+  initialProgress,
+  newCardsLeftToday,
+  quizXp,
+  recordBlitz,
+  recordCardReview,
+  recordQuiz,
+  unlockAchievements,
+} from './progress';
+
+const today = '2026-02-01';
+
+describe('recordCardReview', () => {
+  it('awards XP, counts new cards per day and updates the card', () => {
+    const id = VOCAB[0].id;
+    let p = initialProgress();
+    p = recordCardReview(p, id, 'good', today);
+    p = recordCardReview(p, id, 'again', today); // not new any more
+    expect(p.xp).toBe(6);
+    expect(p.daily[today].xp).toBe(6);
+    expect(p.newToday).toEqual({ date: today, count: 1 });
+    expect(p.stats.cardsReviewed).toBe(2);
+    expect(newCardsLeftToday(p, today)).toBe(9);
+    expect(newCardsLeftToday(p, '2026-02-02')).toBe(10);
+  });
+});
+
+describe('recordQuiz', () => {
+  it('awards XP with finish and perfect bonuses and keeps the best score', () => {
+    expect(quizXp(7, 10)).toBe(90);
+    expect(quizXp(10, 10)).toBe(170);
+    let p = recordQuiz(initialProgress(), 'grammar-cases', 10, 10, 0, 0, today);
+    p = recordQuiz(p, 'grammar-cases', 5, 10, 2, 1, today);
+    expect(p.quizBest['grammar-cases']).toBe(100);
+    expect(p.stats).toMatchObject({ quizzesCompleted: 2, perfectQuizzes: 1, questionsAnswered: 20, questionsCorrect: 15, genderAnswered: 2, genderCorrect: 1 });
+    expect(p.xp).toBe(170 + 70);
+  });
+});
+
+describe('unlockAchievements', () => {
+  it('unlocks each achievement once', () => {
+    const p = recordQuiz(initialProgress(), 'topic-food', 10, 10, 0, 0, today);
+    const first = unlockAchievements(p, today);
+    const ids = first.unlocked.map((a) => a.id);
+    expect(ids).toEqual(expect.arrayContaining(['erstes-tor', 'hole-in-one', 'tagesziel']));
+    expect(first.progress.achievements['hole-in-one']).toBe(today);
+    expect(unlockAchievements(first.progress, today).unlocked).toEqual([]);
+  });
+
+  it('unlocks Kölsche Jung only when every Köln word has been learned', () => {
+    let p = initialProgress();
+    const ids = vocabByTopic('koeln').map((v) => v.id);
+    for (const id of ids.slice(1)) p = recordCardReview(p, id, 'good', today);
+    expect(unlockAchievements(p, today).unlocked.map((a) => a.id)).not.toContain('kolsche-jung');
+    p = recordCardReview(p, ids[0], 'good', today);
+    expect(unlockAchievements(p, today).unlocked.map((a) => a.id)).toContain('kolsche-jung');
+  });
+
+  it('unlocks blitz achievements from blitz results', () => {
+    const p = recordBlitz(initialProgress(), { score: 260, correct: 30, answered: 32, bestCombo: 16 }, today);
+    const ids = unlockAchievements(p, today).unlocked.map((a) => a.id);
+    expect(ids).toEqual(expect.arrayContaining(['ass', 'blitzschnell']));
+    expect(p.xp).toBe(260);
+  });
+});
