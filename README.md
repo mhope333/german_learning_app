@@ -46,7 +46,16 @@ npm run preview    # serve the production build (service worker + CSP active)
 
 One-time setup: in the repo, go to **Settings → Pages → Source** and choose **GitHub Actions**.
 
-To install the app on a phone, open the site and use **Add to Home Screen** (Safari: Share menu; Chrome: install prompt).
+### Installing it on your phone or computer
+
+Installing puts an app icon on your home screen. The app then opens full-screen without browser bars and works offline. Nothing comes from an app store; it is the same website, saved as an app.
+
+- **iPhone / iPad (Safari):** open the site, tap the **Share** button (square with an up arrow), scroll down, tap **Add to Home Screen**, then **Add**.
+- **Android (Chrome):** open the site, tap the **⋮** menu (top right), then **Install app** (or **Add to Home screen**), and confirm.
+- **Mac / Windows (Chrome or Edge):** click the install icon (a monitor with a down arrow) at the right of the address bar, then **Install**.
+- **Mac (Safari 17+):** **File → Add to Dock**.
+
+Open the app once while online so it can cache itself. After that it works without a connection. Progress is stored on that device only, so use **Settings → Export backup** and **Import backup** to move it between devices.
 
 ## Adding or editing content
 
