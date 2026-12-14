@@ -7,7 +7,7 @@ export const sports = [
   noun('Sport', 'm', '', 'sport, exercise', { ex: ['Ich mache gern Sport.', 'I like doing sport.'] }),
   noun('Training', 'n', 'Trainings', 'training, practice'),
   noun('Fitnessstudio', 'n', 'Fitnessstudios', 'gym'),
-  noun('Mannschaft', 'f', 'Mannschaften', 'team', { note: '-schaft nouns are always “die”.' }),
+  noun('Mannschaft', 'f', 'Mannschaften', 'team', { note: 'Nouns formed with the suffix -schaft are feminine.' }),
   noun('Spiel', 'n', 'Spiele', 'game, match'),
   noun('Spieler', 'm', 'Spieler', 'player'),
   noun('Trainer', 'm', 'Trainer', 'coach, manager'),

@@ -1,22 +1,23 @@
-let germanVoice: SpeechSynthesisVoice | null | undefined;
-
 export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+// Chrome loads voices asynchronously and only starts when first asked, so ask at startup
+// to have them ready by the first 🔊 tap.
+if (canSpeak()) window.speechSynthesis.getVoices();
+
 function findVoice(): SpeechSynthesisVoice | null {
-  if (germanVoice !== undefined && germanVoice !== null) return germanVoice;
-  const voices = window.speechSynthesis.getVoices();
-  germanVoice = voices.find((v) => v.lang === 'de-DE') ?? voices.find((v) => v.lang.startsWith('de')) ?? null;
-  return germanVoice;
+  return window.speechSynthesis.getVoices().find((v) => v.localService && v.lang === 'de-DE') ?? null;
 }
 
-/** Read German text aloud with the browser's built-in voice (offline, nothing leaves the device). */
-export function speak(text: string) {
-  if (!canSpeak()) return;
+/** Requires an on-device German (Germany) voice; no remote or other-locale fallback. */
+export function speak(text: string): boolean {
+  if (!canSpeak()) return false;
+  const voice = findVoice();
+  if (!voice) return false;
   const u = new SpeechSynthesisUtterance(text.replace(/\(pl\.\)|…|___/g, ''));
   u.lang = 'de-DE';
   u.rate = 0.9;
-  const voice = findVoice();
-  if (voice) u.voice = voice;
+  u.voice = voice;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
+  return true;
 }

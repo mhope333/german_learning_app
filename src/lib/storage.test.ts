@@ -25,8 +25,9 @@ describe('normalizeProgress', () => {
     expect(normalizeProgress({ version: 1 })).toEqual(initialProgress());
   });
 
-  it('round-trips a real progress object', () => {
+  it('round-trips progress without changing the saved learner name', () => {
     const p = recordCardReview(initialProgress(), 'family-die-mutter', 'good', '2026-01-01');
+    p.settings.name = 'Learner';
     expect(normalizeProgress(JSON.parse(JSON.stringify(p)))).toEqual(p);
   });
 

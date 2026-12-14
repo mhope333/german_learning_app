@@ -47,7 +47,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     check: (p) => Object.values(p.cards).filter(isMastered).length >= 50,
   },
   { id: 'familienfest', name: 'Familienfest', icon: '👨‍👩‍👧', description: 'Learn every word in the Family deck.', check: (p) => learnedAll(p, 'family') },
-  { id: 'kolsche-jung', name: 'Kölsche Jung', icon: '⛪', description: 'Learn every word in the Köln & Kölsch deck.', check: (p) => learnedAll(p, 'koeln') },
+  { id: 'kolsche-jung', name: 'Köln-Kenner', icon: '⛪', description: 'Learn every word in the Köln & Kölsch deck.', check: (p) => learnedAll(p, 'koeln') },
   { id: 'aufsteiger', name: 'Aufsteiger', icon: '📈', description: 'Reach level 5.', check: (p) => levelForXp(p.xp) >= 5 },
   { id: 'bundesliga-reif', name: 'Bundesliga-reif', icon: '🏟️', description: 'Reach level 10.', check: (p) => levelForXp(p.xp) >= 10 },
 ];

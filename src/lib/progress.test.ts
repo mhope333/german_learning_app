@@ -49,7 +49,7 @@ describe('unlockAchievements', () => {
     expect(unlockAchievements(first.progress, today).unlocked).toEqual([]);
   });
 
-  it('unlocks Kölsche Jung only when every Köln word has been learned', () => {
+  it('unlocks Köln-Kenner only when every Köln word has been learned', () => {
     let p = initialProgress();
     const ids = vocabByTopic('koeln').map((v) => v.id);
     for (const id of ids.slice(1)) p = recordCardReview(p, id, 'good', today);

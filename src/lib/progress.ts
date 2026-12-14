@@ -61,7 +61,7 @@ export function initialProgress(): Progress {
     },
     achievements: {},
     quizBest: {},
-    settings: { name: 'Matt', dailyGoal: 50, newPerDay: 10, direction: 'mixed' },
+    settings: { name: '', dailyGoal: 50, newPerDay: 10, direction: 'mixed' },
   };
 }
 

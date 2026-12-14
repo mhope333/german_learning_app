@@ -55,7 +55,7 @@ export const TOPICS: Topic[] = [
     name: 'Cologne & Kölsch',
     nameDe: 'Köln & Kölsch',
     emoji: '⛪',
-    description: 'Karneval, Kölsch beer culture, local food, dialect and the Rhenish “Grundgesetz”.',
+    description: 'Standard German for visiting Cologne: landmarks, carnival, food and Kölsch beer. No dialect lessons.',
   },
 ];
 

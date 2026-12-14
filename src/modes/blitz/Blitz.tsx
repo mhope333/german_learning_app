@@ -17,9 +17,9 @@ const ARTS: { art: Art; key: string }[] = [
 ];
 
 const RULES = [
-  ['die', '-ung, -heit, -keit, -schaft, -ion, -tät, -ei, -ie, most -e'],
-  ['das', '-chen, -lein, -um, -ment, infinitives used as nouns (das Essen)'],
-  ['der', 'days, months, seasons, -ling, -ismus, most -er people (der Spieler)'],
+  ['die', 'suffixes -ung, -heit, -keit, -schaft; many nouns in -ion, -tät, -ei, -ie or -e'],
+  ['das', 'diminutives in -chen/-lein; infinitives used as nouns (das Essen); many loanwords in -um/-ment'],
+  ['der', 'weekdays, months, seasons; suffixes -ling/-ismus; many male roles in -er (der Spieler)'],
 ] as const;
 
 type Phase = 'ready' | 'playing' | 'done';

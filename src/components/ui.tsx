@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ARTICLE } from '../data/vocab';
 import { canSpeak, speak } from '../lib/speech';
-import { useToasts } from '../store';
+import { pushToast, useToasts } from '../store';
 import type { VocabItem } from '../types';
 
 export function ProgressBar({ value, label, className = '' }: { value: number; label?: string; className?: string }) {
@@ -57,7 +57,12 @@ export function SpeakButton({ text, label = 'Listen' }: { text: string; label?: 
       title={label}
       onClick={(e) => {
         e.stopPropagation();
-        speak(text);
+        if (!speak(text)) {
+          pushToast({
+            kind: 'error',
+            text: 'No offline German (Germany) voice is available. Install a German (Germany) voice on your device, then try again.',
+          }, 6000);
+        }
       }}
     >
       🔊

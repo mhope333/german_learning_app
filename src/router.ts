@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 export type Route =
   | { page: 'home' }
+  | { page: 'invalid' }
   | { page: 'flashcards'; topic?: string }
   | { page: 'quiz'; quizId?: string }
   | { page: 'blitz' }
@@ -11,7 +12,14 @@ export type Route =
 
 /** Hash-based routing: works on GitHub Pages without server-side rewrites. */
 export function parseHash(hash: string): Route {
-  const [page, arg] = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  let parts: string[];
+  try {
+    parts = hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  } catch (error) {
+    if (error instanceof URIError) return { page: 'invalid' };
+    throw error;
+  }
+  const [page, arg] = parts;
   switch (page) {
     case 'flashcards':
       return { page, topic: arg || undefined };

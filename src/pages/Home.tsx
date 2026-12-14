@@ -17,16 +17,16 @@ function greeting() {
 }
 
 const TIPS = [
-  'Nouns ending in -ung, -heit, -keit, -schaft are always “die”.',
-  '“Ich bin satt” = I’m full. “Ich bin voll” = I’m drunk!',
+  'Nouns formed with the suffixes -ung, -heit, -keit or -schaft are feminine.',
+  '“Ich bin satt” = I’m full after eating. The colloquial “Ich bin voll” can also mean drunk.',
   'Wait for the in-laws to offer “du”. Until then, use “Sie”.',
   '“halb drei” is 2:30, not 3:30.',
-  'In Köln it’s “Alaaf!”, never “Helau!”',
-  'Put your Bierdeckel on your glass to stop the Köbes bringing more Kölsch.',
+  '“Kölsch” on a menu means Cologne’s local beer.',
+  'Put your Bierdeckel on your glass when you do not want another Kölsch.',
   'Compound nouns take the gender of the last word: das Fußballspiel.',
-  'Verb second! “Morgen spiele ich Golf.”',
+  'In a declarative main clause, the conjugated verb comes second: “Morgen spiele ich Golf.”',
   '“Ich verstehe nur Bahnhof” = It’s all Greek to me.',
-  'Et hätt noch emmer joot jejange: it’s always worked out so far!',
+  '“Bisher ist alles gut gegangen” = Everything has gone well so far.',
 ];
 
 export function Home() {
