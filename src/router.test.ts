@@ -11,4 +11,16 @@ describe('parseHash', () => {
     expect(parseHash(href('words', 'family'))).toEqual({ page: 'words', topic: 'family' });
     expect(parseHash(href('settings'))).toEqual({ page: 'settings' });
   });
+
+  it('parses the grammar index, guide and practice routes', () => {
+    expect(parseHash(href('grammar'))).toEqual({ page: 'grammar' });
+    expect(parseHash(href('grammar', 'cases'))).toEqual({ page: 'grammar', setId: 'cases', practice: false });
+    expect(parseHash(href('grammar', 'mixed', 'practice'))).toEqual({ page: 'grammar', setId: 'mixed', practice: true });
+  });
+
+  it('parses the fill-in and role-play routes', () => {
+    expect(parseHash(href('fill'))).toEqual({ page: 'fill', setId: undefined });
+    expect(parseHash(href('fill', 'cases'))).toEqual({ page: 'fill', setId: 'cases' });
+    expect(parseHash(href('roleplay', 'brauhaus'))).toEqual({ page: 'roleplay', sceneId: 'brauhaus' });
+  });
 });

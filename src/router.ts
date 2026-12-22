@@ -6,6 +6,9 @@ export type Route =
   | { page: 'flashcards'; topic?: string }
   | { page: 'quiz'; quizId?: string }
   | { page: 'blitz' }
+  | { page: 'fill'; setId?: string }
+  | { page: 'roleplay'; sceneId?: string }
+  | { page: 'grammar'; setId?: string; practice?: boolean }
   | { page: 'words'; topic?: string }
   | { page: 'progress' }
   | { page: 'settings' };
@@ -19,12 +22,18 @@ export function parseHash(hash: string): Route {
     if (error instanceof URIError) return { page: 'invalid' };
     throw error;
   }
-  const [page, arg] = parts;
+  const [page, arg, sub] = parts;
   switch (page) {
     case 'flashcards':
       return { page, topic: arg || undefined };
     case 'quiz':
       return { page, quizId: arg || undefined };
+    case 'grammar':
+      return arg ? { page, setId: arg, practice: sub === 'practice' } : { page };
+    case 'fill':
+      return { page, setId: arg || undefined };
+    case 'roleplay':
+      return { page, sceneId: arg || undefined };
     case 'words':
       return { page, topic: arg || undefined };
     case 'blitz':

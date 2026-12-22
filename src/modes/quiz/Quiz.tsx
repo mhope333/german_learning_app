@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { RuleDialog } from '../../components/grammar';
+import { dialogOpen } from '../../lib/dialog';
 import { Empty, ProgressBar } from '../../components/ui';
 import { recordQuiz, quizXp } from '../../lib/progress';
 import { QUIZZES, buildQuiz, quizById } from '../../lib/quiz';
@@ -15,6 +17,11 @@ export function Quiz({ quizId }: { quizId?: string }) {
   const section = (kind: 'topic' | 'grammar', title: string) => (
     <section className="stack">
       <h2>{title}</h2>
+      {kind === 'grammar' && (
+        <p className="small muted">
+          Want to revise first? <a className="link" href={href('grammar')}>📚 Read the rule guides and practise without pressure.</a>
+        </p>
+      )}
       <ul className="quiz-grid">
         {QUIZZES.filter((q) => q.kind === kind).map((q) => {
           const best = p.quizBest[q.id];
@@ -36,6 +43,9 @@ export function Quiz({ quizId }: { quizId?: string }) {
     <div className="stack">
       <h1>❓ Quizzes</h1>
       <p className="muted">10 multiple-choice questions. +10 XP per correct answer, +20 for finishing and +50 for a perfect round.</p>
+      <p className="small muted">
+        Prefer typing? Try <a className="link" href={href('fill')}>✍️ Fill in the blank</a> or a <a className="link" href={href('roleplay')}>🎭 role-play</a>.
+      </p>
       {section('topic', 'Topics')}
       {section('grammar', 'Grammar')}
     </div>
@@ -51,6 +61,7 @@ function QuizRun({ quizId }: { quizId: string }) {
   const [gender, setGender] = useState({ answered: 0, correct: 0 });
   const [done, setDone] = useState(false);
   const [prevBest, setPrevBest] = useState<number | undefined>();
+  const [openRule, setOpenRule] = useState<string | null>(null);
   const p = useProgress();
 
   const q = questions[index];
@@ -88,7 +99,7 @@ function QuizRun({ quizId }: { quizId: string }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (done || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (done || dialogOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
       // A focused button already handles Enter/Space natively; don't double-fire.
       if ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement).tagName === 'BUTTON') return;
       if (chosen === null) {
@@ -167,6 +178,11 @@ function QuizRun({ quizId }: { quizId: string }) {
           <div className={`feedback ${chosen === q.answer ? 'ok' : 'bad'}`}>
             <strong>{chosen === q.answer ? 'Richtig! ✅' : `Leider falsch. Answer: ${q.answer}`}</strong>
             {q.explanation && <p className="small">{q.explanation}</p>}
+            {q.rule && (
+              <button type="button" className="btn btn-rule feedback-rule" onClick={() => setOpenRule(q.rule ?? null)}>
+                📖 See the rule
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -176,6 +192,7 @@ function QuizRun({ quizId }: { quizId: string }) {
           {isLast ? 'See results' : 'Next →'}
         </button>
       )}
+      <RuleDialog ruleId={openRule} onClose={() => setOpenRule(null)} />
     </div>
   );
 }

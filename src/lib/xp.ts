@@ -6,6 +6,10 @@ export const XP = {
   quizFinished: 20,
   quizPerfect: 50,
   blitzCorrect: 5,
+  sceneGreat: 10,
+  sceneOk: 5,
+  sceneFinished: 20,
+  scenePerfect: 50,
 };
 
 /** Combo multiplier for the gender blitz: x1, then +1 for every 5 in a row, max x4. */

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { ARTICLE } from '../data/vocab';
 import { canSpeak, speak } from '../lib/speech';
 import { pushToast, useToasts } from '../store';
@@ -84,11 +84,11 @@ export function Toasts() {
   );
 }
 
-export function Empty({ icon, title, children }: { icon: string; title: string; children?: ReactNode }) {
+export function Empty({ icon, title, children, titleRef }: { icon: string; title: string; children?: ReactNode; titleRef?: Ref<HTMLHeadingElement> }) {
   return (
     <div className="empty">
       <div className="empty-icon">{icon}</div>
-      <h2>{title}</h2>
+      <h2 ref={titleRef} tabIndex={titleRef ? -1 : undefined}>{title}</h2>
       {children}
     </div>
   );

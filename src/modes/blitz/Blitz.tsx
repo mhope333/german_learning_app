@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProgressBar } from '../../components/ui';
 import { ARTICLE, GENDER_NOUNS } from '../../data/vocab';
+import { genderHint } from '../../lib/genderHints';
 import { recordBlitz } from '../../lib/progress';
 import { shuffle } from '../../lib/random';
 import { XP, comboMultiplier } from '../../lib/xp';
@@ -165,11 +166,15 @@ export function Blitz() {
           <div className="card">
             <h2>Words to remember</h2>
             <ul className="missed">
-              {missed.map((m) => (
-                <li key={m.id}>
-                  <span className={`art art-${m.gender}`}>{ARTICLE[m.gender!]}</span> {m.de} <span className="muted small">– {m.en}</span>
-                </li>
-              ))}
+              {missed.map((m) => {
+                const hint = genderHint(m);
+                return (
+                  <li key={m.id}>
+                    <span className={`art art-${m.gender}`}>{ARTICLE[m.gender!]}</span> {m.de} <span className="muted small">– {m.en}</span>
+                    {hint && <span className={`missed-hint small ${hint.exception ? 'exception' : ''}`}>{hint.exception ? '⚠️' : '💡'} {hint.text}</span>}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}
@@ -220,6 +225,9 @@ function RulesCard() {
         ))}
       </ul>
       <p className="small muted">Compound nouns take the gender of the last part: das Fußball·spiel.</p>
+      <a className="btn" href={href('grammar', 'articles')}>
+        📚 Full gender guide &amp; practice
+      </a>
     </div>
   );
 }

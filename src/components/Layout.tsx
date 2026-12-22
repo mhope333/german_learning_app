@@ -10,6 +10,7 @@ const NAV = [
   { page: 'home', label: 'Home', icon: '🏠', to: href() },
   { page: 'flashcards', label: 'Cards', icon: '🃏', to: href('flashcards') },
   { page: 'quiz', label: 'Quiz', icon: '❓', to: href('quiz') },
+  { page: 'grammar', label: 'Grammar', icon: '📚', to: href('grammar') },
   { page: 'blitz', label: 'Blitz', icon: '⚡', to: href('blitz') },
   { page: 'progress', label: 'Progress', icon: '🏆', to: href('progress') },
 ] as const;

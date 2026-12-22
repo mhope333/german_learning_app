@@ -1,8 +1,12 @@
 import { Layout } from './components/Layout';
 import { Empty } from './components/ui';
 import { Blitz } from './modes/blitz/Blitz';
+import { Fill } from './modes/fill/Fill';
 import { Flashcards } from './modes/flashcards/Flashcards';
+import { Practice } from './modes/practice/Practice';
 import { Quiz } from './modes/quiz/Quiz';
+import { Roleplay } from './modes/roleplay/Roleplay';
+import { Grammar } from './pages/Grammar';
 import { Home } from './pages/Home';
 import { ProgressPage } from './pages/ProgressPage';
 import { Settings } from './pages/Settings';
@@ -29,6 +33,15 @@ export default function App() {
       break;
     case 'blitz':
       page = <Blitz />;
+      break;
+    case 'fill':
+      page = <Fill setId={route.setId} />;
+      break;
+    case 'roleplay':
+      page = <Roleplay sceneId={route.sceneId} />;
+      break;
+    case 'grammar':
+      page = route.setId && route.practice ? <Practice setId={route.setId} /> : <Grammar setId={route.setId} />;
       break;
     case 'words':
       page = <Words topic={route.topic} />;

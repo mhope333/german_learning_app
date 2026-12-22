@@ -1,4 +1,4 @@
-import { GRAMMAR_SETS } from '../data/questions';
+import { GRAMMAR_SETS } from '../data/grammar';
 import { vocabByTopic } from '../data/vocab';
 import type { TopicId } from '../types';
 import type { DateKey } from './dates';

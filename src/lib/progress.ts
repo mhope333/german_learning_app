@@ -112,6 +112,24 @@ export function recordQuiz(p: Progress, quizId: string, correct: number, total: 
   return gainXp(next, quizXp(correct, total), today);
 }
 
+export interface SceneResult {
+  great: number;
+  ok: number;
+  turns: number;
+}
+
+/** Role-play points: great = 2, ok = 1, awkward = 0. */
+export const scenePercent = (r: SceneResult) => Math.round(((r.great * 2 + r.ok) / (r.turns * 2)) * 100);
+
+export const sceneXp = (r: SceneResult) => r.great * XP.sceneGreat + r.ok * XP.sceneOk + XP.sceneFinished + (r.great === r.turns ? XP.scenePerfect : 0);
+
+/** Scenes keep their own best score and XP, and don't count as quizzes for achievements. */
+export function recordScene(p: Progress, sceneId: string, r: SceneResult, today: DateKey): Progress {
+  const key = `scene-${sceneId}`;
+  const next: Progress = { ...p, quizBest: { ...p.quizBest, [key]: Math.max(p.quizBest[key] ?? 0, scenePercent(r)) } };
+  return gainXp(next, sceneXp(r), today);
+}
+
 export interface BlitzResult {
   score: number;
   correct: number;
