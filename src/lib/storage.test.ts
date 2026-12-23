@@ -71,3 +71,10 @@ describe('load / save / import / export', () => {
     expect(() => importProgress(' '.repeat(MAX_IMPORT_BYTES + 1))).toThrow();
   });
 });
+
+describe('storage contract', () => {
+  it('keeps the storage key and schema version so existing learners keep their progress', () => {
+    expect(STORAGE_KEY).toBe('koelsch-kicker-progress-v1');
+    expect(initialProgress().version).toBe(1);
+  });
+});
