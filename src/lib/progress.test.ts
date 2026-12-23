@@ -7,6 +7,8 @@ import {
   recordBlitz,
   recordCardReview,
   recordQuiz,
+  recordScene,
+  sceneXp,
   unlockAchievements,
 } from './progress';
 
@@ -63,5 +65,18 @@ describe('unlockAchievements', () => {
     const ids = unlockAchievements(p, today).unlocked.map((a) => a.id);
     expect(ids).toEqual(expect.arrayContaining(['ass', 'blitzschnell']));
     expect(p.xp).toBe(260);
+  });
+});
+
+describe('recordScene', () => {
+  it('awards XP by reply quality, keeps the best score and skips the quiz stats', () => {
+    expect(sceneXp({ great: 4, ok: 2, turns: 7 })).toBe(40 + 10 + 20);
+    expect(sceneXp({ great: 7, ok: 0, turns: 7 })).toBe(70 + 20 + 50);
+    let p = recordScene(initialProgress(), 'parents', { great: 4, ok: 2, turns: 7 }, today);
+    expect(p.quizBest['scene-parents']).toBe(71);
+    p = recordScene(p, 'parents', { great: 1, ok: 1, turns: 7 }, today);
+    expect(p.quizBest['scene-parents']).toBe(71);
+    expect(p.stats.quizzesCompleted).toBe(0);
+    expect(p.stats.perfectQuizzes).toBe(0);
   });
 });

@@ -1,4 +1,5 @@
-import { GRAMMAR_SETS, SCENARIOS, grammarSetById } from '../data/questions';
+import { GRAMMAR_SETS, grammarSetById } from '../data/grammar';
+import { SCENARIOS } from '../data/questions';
 import { TOPICS, topicById } from '../data/topics';
 import { ARTICLE, VOCAB, displayGerman, vocabByTopic } from '../data/vocab';
 import type { Question, TopicId, VocabItem } from '../types';
@@ -75,7 +76,7 @@ export function vocabQuestion(item: VocabItem, type: 'de-en' | 'en-de' | 'gender
   };
 }
 
-function withShuffledOptions(q: Question, rng: Rng): Question {
+export function withShuffledOptions(q: Question, rng: Rng): Question {
   // Keep der/die/das in a fixed order so muscle memory works.
   const fixed = q.options.length === 3 && q.options.every((o) => o === 'der' || o === 'die' || o === 'das');
   return { ...q, options: fixed ? ['der', 'die', 'das'] : shuffle(q.options, rng) };

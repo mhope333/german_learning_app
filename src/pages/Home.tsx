@@ -1,5 +1,7 @@
 import { Ring, ProgressBar } from '../components/ui';
 import { TOPICS } from '../data/topics';
+import { GRAMMAR_SETS } from '../data/grammar';
+import { SCENES } from '../data/roleplay';
 import { VOCAB } from '../data/vocab';
 import { todayKey } from '../lib/dates';
 import { newCardsLeftToday } from '../lib/progress';
@@ -92,6 +94,21 @@ export function Home() {
           <span className="action-sub">
             {learned} / {VOCAB.length} seen
           </span>
+        </a>
+        <a className="action action-fill" href={href('fill')}>
+          <span className="action-icon">✍️</span>
+          <span className="action-title">Fill in the blank</span>
+          <span className="action-sub">Type the missing word</span>
+        </a>
+        <a className="action action-roleplay" href={href('roleplay')}>
+          <span className="action-icon">🎭</span>
+          <span className="action-title">Role-play</span>
+          <span className="action-sub">{SCENES.length} scenes</span>
+        </a>
+        <a className="action action-grammar" href={href('grammar')}>
+          <span className="action-icon">📚</span>
+          <span className="action-title">Grammar guides &amp; practice</span>
+          <span className="action-sub">{GRAMMAR_SETS.length} topics · rules on tap, no pressure</span>
         </a>
       </section>
 
